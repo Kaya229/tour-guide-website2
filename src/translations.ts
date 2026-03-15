@@ -112,10 +112,13 @@ interface AppDownloadT {
 interface FooterT {
   description: string;
   productTitle: string;
-  productLinks: { label: string; href: string }[];
+  productLinks: { label: string; href: string; useAppUrl?: boolean }[];
+  legalTitle: string;
+  legalLinks: { label: string; href: string; internal?: boolean }[];
   techTitle: string;
   techItems: string[];
   copyright: string;
+  cookieSettings: string;
 }
 
 export interface TranslationType {
@@ -367,7 +370,14 @@ const jp: TranslationType = {
       { label: '機能', href: '#features' },
       { label: '使い方', href: '#how-it-works' },
       { label: 'AIモード', href: '#showcase' },
-      { label: 'アプリを試す', href: 'https://tour-guide-app-ten.vercel.app/' },
+      { label: 'アプリを試す', href: '', useAppUrl: true },
+    ],
+    legalTitle: '法的情報',
+    legalLinks: [
+      { label: '特定商取引法に基づく表記', href: '/legal/tokusho', internal: true },
+      { label: 'プライバシーポリシー', href: '/legal/privacy', internal: true },
+      { label: '利用規約', href: '/legal/terms', internal: true },
+      { label: '返金ポリシー', href: '/legal/refund', internal: true },
     ],
     techTitle: 'テクノロジー',
     techItems: [
@@ -377,6 +387,7 @@ const jp: TranslationType = {
       'Web Speech API',
     ],
     copyright: '© 2025 Tour Guide for ALL. All rights reserved.',
+    cookieSettings: 'Cookie設定',
   },
 };
 
@@ -616,7 +627,14 @@ const en: TranslationType = {
       { label: 'Features', href: '#features' },
       { label: 'How It Works', href: '#how-it-works' },
       { label: 'AI Modes', href: '#showcase' },
-      { label: 'Try the App', href: 'https://tour-guide-app-ten.vercel.app/' },
+      { label: 'Try the App', href: '', useAppUrl: true },
+    ],
+    legalTitle: 'Legal',
+    legalLinks: [
+      { label: 'Specified Commercial Transaction Act', href: '/legal/tokusho', internal: true },
+      { label: 'Privacy Policy', href: '/legal/privacy', internal: true },
+      { label: 'Terms of Service', href: '/legal/terms', internal: true },
+      { label: 'Refund Policy', href: '/legal/refund', internal: true },
     ],
     techTitle: 'Technology',
     techItems: [
@@ -626,6 +644,7 @@ const en: TranslationType = {
       'Web Speech API',
     ],
     copyright: '© 2025 Tour Guide for ALL. All rights reserved.',
+    cookieSettings: 'Cookie Settings',
   },
 };
 

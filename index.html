@@ -2,22 +2,30 @@
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Tour Guide for ALL — AIカメラで世界を解き明かす旅のコンパニオン" />
     <title>Tour Guide for ALL</title>
+
+    <!-- OGP / Twitter Card（React Helmetでページごとに上書き） -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tour Guide for ALL | AIカメラで世界を解き明かす旅のコンパニオン" />
+    <meta property="og:description" content="カメラをかざすだけで、目の前の建物・景色・看板をAIがリアルタイムで解説。プロのガイドが隣にいるような旅体験を、すべての人に。" />
+    <meta property="og:image" content="__SITE_URL__/images/feature_vision.png" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:site_name" content="Tour Guide for ALL" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tour Guide for ALL | AIカメラで世界を解き明かす旅のコンパニオン" />
+    <meta name="twitter:description" content="カメラをかざすだけで、目の前の建物・景色・看板をAIがリアルタイムで解説。プロのガイドが隣にいるような旅体験を、すべての人に。" />
+    <meta name="twitter:image" content="__SITE_URL__/images/feature_vision.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WX685Y78WL"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-WX685Y78WL');
-    </script>
+    <!-- GA4 is loaded after cookie consent (see CookieConsentContext) -->
   </head>
   <body>
     <div id="root"></div>

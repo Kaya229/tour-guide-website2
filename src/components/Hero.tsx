@@ -1,5 +1,6 @@
 import { useLanguage } from '../context/LanguageContext';
 import { ChevronDown } from 'lucide-react';
+import { APP_URL } from '../config/site';
 
 export default function Hero() {
   const { t } = useLanguage();
@@ -27,7 +28,7 @@ export default function Hero() {
             <p className="hero-desc">{t.hero.description}</p>
             <div className="hero-actions">
               <a
-                href="https://tour-guide-app-ten.vercel.app/"
+                href={APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary"

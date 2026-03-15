@@ -1,16 +1,23 @@
 import { useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { servicePages } from '../translations';
 import type { Language } from '../translations';
+import PageSEO from '../components/PageSEO';
+import { ServiceStructuredData } from '../components/StructuredData';
 import Footer from '../components/Footer';
 import type { ServicePageT } from '../translations';
+import { SITE_URL, APP_URL } from '../config/site';
 
-function NotFound() {
+function ServiceNotFound({ language }: { language: Language }) {
+  const isJp = language === 'jp';
   return (
     <div className="detail-not-found">
-      <h1>Page not found</h1>
-      <Link to="/">← Back to Top</Link>
+      <h1>{isJp ? 'ページが見つかりません' : 'Page not found'}</h1>
+      <p style={{ color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+        {isJp ? '指定されたサービスは存在しません。' : 'The requested service does not exist.'}
+      </p>
+      <Link to="/">{isJp ? '← TOPに戻る' : '← Back to Top'}</Link>
     </div>
   );
 }
@@ -19,16 +26,34 @@ export default function ServiceDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { language } = useLanguage();
 
-  const data: ServicePageT | undefined = id ? servicePages[language as Language]?.[id] : undefined;
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
 
-  if (!data) return <NotFound />;
+  // 空のIDや不正なパスはTOPへリダイレクト
+  if (!id || id.trim() === '') {
+    return <Navigate to="/" replace />;
+  }
+
+  const data: ServicePageT | undefined = servicePages[language as Language]?.[id];
+  if (!data) return <ServiceNotFound language={language as Language} />;
+
+  const serviceUrl = `${SITE_URL}/service/${id}`;
 
   return (
     <div className="detail-page">
+      <PageSEO
+        title={data.heroTitle.replace(/\n/g, ' ')}
+        description={data.heroDesc}
+        image={data.heroImage}
+        path={`/service/${id}`}
+      />
+      <ServiceStructuredData
+        name={data.heroTitle.replace(/\n/g, ' ')}
+        description={data.heroDesc}
+        image={data.heroImage}
+        url={serviceUrl}
+      />
       {/* ── Header ── */}
       <header className="detail-header">
         <div className="container">
@@ -40,7 +65,7 @@ export default function ServiceDetailPage() {
               <span>Tour</span> Guide for ALL
             </div>
             <a
-              href="https://tour-guide-app-ten.vercel.app/"
+              href={APP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-red detail-header-cta"
@@ -124,7 +149,7 @@ export default function ServiceDetailPage() {
             <h2>{data.ctaTitle}</h2>
             <p>{data.ctaDesc}</p>
             <a
-              href="https://tour-guide-app-ten.vercel.app/"
+              href={APP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="download-cta-btn"

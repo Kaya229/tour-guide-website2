@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import type { Language } from '../translations';
+import { APP_URL } from '../config/site';
 
 export default function Header() {
   const { t, language, setLanguage } = useLanguage();
@@ -52,7 +53,7 @@ export default function Header() {
               ))}
             </div>
             <a
-              href="https://tour-guide-app-ten.vercel.app/"
+              href={APP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary header-cta"

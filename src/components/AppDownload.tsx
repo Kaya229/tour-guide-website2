@@ -1,5 +1,6 @@
 import { useLanguage } from '../context/LanguageContext';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { APP_URL } from '../config/site';
 
 export default function AppDownload() {
   const { t } = useLanguage();
@@ -14,7 +15,7 @@ export default function AppDownload() {
           <p className="reveal delay-2">{t.appDownload.subtitle}</p>
           <div className="download-actions reveal delay-3">
             <a
-              href="https://tour-guide-app-ten.vercel.app/"
+              href={APP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="download-cta-btn"
